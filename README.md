@@ -92,7 +92,7 @@ graph TB
 
 - **Scale Design**: 14 latent constructs × 5 items each, 5-point Likert scale
 - **Focus Groups**: 4 groups, 29 participants, 2×2 stratified design (high/low anxiety × high/low AI experience)
-- **Sample**: Two channels (snowball + panel pool), **n = 671** (after removing straight-lining and suspicious responses from initial n = 720)
+- **Sample**: Two channels (snowball + online survey platform), **n = 671** (after removing straight-lining and suspicious responses from initial n = 720)
 - **Tool**: SmartPLS 3 (PLS-SEM, repeated-indicators approach for second-order reflective constructs)
 - **AAI Operationalization**: Formative construct via PCA single-indicator method (3 PCA scores as formative indicators)
 
