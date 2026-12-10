@@ -1,0 +1,65 @@
+{
+  "n": 671,
+  "bootstrap": 5000,
+  "seed": 20261210,
+  "method": "PLS Mode A composites; normalized higher-order component scores; OLS path estimation on latent scores; percentile bootstrap CI",
+  "pca_correlation_with_supplied_scores": {
+    "UI": 0.9991817166568779,
+    "DE": 0.9991312580022006,
+    "WTP": 0.9988377791248388
+  },
+  "formative_weights_normalized": {
+    "UI": 0.5547744177678249,
+    "DE": 0.2548253536564881,
+    "WTP": 0.3437891666202485
+  },
+  "main_estimates": {
+    "HTP->DSC": 0.3568440667930839,
+    "TSE->DSC": 0.35611009028972634,
+    "TSE->PCB": 0.3188601962090419,
+    "RCC->SIR": 0.6338161463103553,
+    "DSC->AAI": 0.5637485116574373,
+    "PCB->AAI": 0.21108885037198657,
+    "RCC->AAI": 0.13009748415408853,
+    "SIR->AAI": -0.11273153862920024,
+    "SPD->AAI": 0.10457323176145594,
+    "age->AAI": 0.10619657655482068,
+    "gender->AAI": 0.010552392340849572,
+    "education->AAI": 0.008378750537686377,
+    "R2_AAI": 0.5328031850372825,
+    "HTP->DSC->AAI": 0.20117031154838821,
+    "TSE->DSC->AAI": 0.20075653338702884,
+    "TSE->PCB->AAI": 0.06730783224715273,
+    "RCC->SIR->AAI": -0.07145106938159665,
+    "TSE_total_indirect->AAI": 0.26806436563418157
+  },
+  "TSE_direct_sensitivity": {
+    "HTP->DSC": 0.3568440667930839,
+    "TSE->DSC": 0.35611009028972634,
+    "TSE->PCB": 0.3188601962090419,
+    "RCC->SIR": 0.6338161463103553,
+    "DSC->AAI": 0.4843640902028166,
+    "PCB->AAI": 0.18053046960355182,
+    "RCC->AAI": 0.06697374082916649,
+    "SIR->AAI": -0.09045915051655447,
+    "SPD->AAI": 0.11466868386471597,
+    "age->AAI": 0.09090515050269728,
+    "gender->AAI": 0.008487944231611371,
+    "education->AAI": 0.004827564742282808,
+    "TSE->AAI": 0.1864685666582711,
+    "R2_AAI": 0.5545419102212736,
+    "HTP->DSC->AAI": 0.1728424517565052,
+    "TSE->DSC->AAI": 0.17248693989522618,
+    "TSE->PCB->AAI": 0.057563980959499,
+    "RCC->SIR->AAI": -0.05733447017891094,
+    "TSE_total_indirect->AAI": 0.23005092085472517
+  },
+  "corrected_TSE_columns": [
+    "TSE1",
+    "TSE2",
+    "TSE3",
+    "TSE4",
+    "TSE5"
+  ],
+  "notes": "Column labels corrected according to the latest questionnaire. Response values were not changed."
+}

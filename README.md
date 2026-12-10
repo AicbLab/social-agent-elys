@@ -2,7 +2,7 @@
 
 > Multi-platform opinion mining × PLS-SEM structural equation modeling — a complete pipeline from "what users say" to "why users adopt."
 >
-> **Status**: Under revision (R1) for *Information Technology & People* (Emerald)
+> **Status**: Under revision (R1) for *Scientific Reports*
 
 [![GitHub](https://img.shields.io/badge/GitHub-AicbLab%2Fsocial--agent--elys-181717?logo=github)](https://github.com/AicbLab/social-agent-elys)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -39,20 +39,24 @@ social-agent-elys/
 │   ├── Douban.csv
 │   ├── LDA_*.csv                               # LDA model outputs and topic distributions
 │   ├── LDA_NPMI_results.csv                    # NPMI coherence scores
-│   └── *.txt / *.csv                           # Filtered comments and analysis results
+│   ├── AI社交代理严格筛选评论.csv                 # Strictly filtered comments
+│   ├── AI社交代理最终筛选评论.csv                 # Final filtered comments
+│   ├── AI社交代理相关评论.csv                    # Relevance-screened comments
+│   └── 所有评论.csv                              # All collected comments
 │
-├── survey_671_clean.txt                        # Cleaned survey data (n = 671)
-├── pls_algorithm_results.txt                   # Extracted PLS-SEM results (R², f², VIF, model fit)
-├── pls_key_results.txt                         # Key results summary
-├── bootstrap_indirect.txt                      # Bootstrap indirect effects (5,000 resamples)
-├── outer_loadings_raw.txt                      # Outer loadings and weights
-├── smartpls_all_results.txt                    # Full SmartPLS extraction
+├── survey_671_clean.csv                        # Cleaned survey data (n = 671, 77 variables)
+├── PLS_outer_weights.csv                       # Authoritative SmartPLS outer weights
+├── reproduce_sr_models.py                      # PLS-SEM reconstruction and bootstrap analysis
+├── SR_sensitivity_results.csv                  # Main model and UI/DE/WTP sensitivity results
+├── SR_TSE_direct_sensitivity.csv               # TSE direct-path sensitivity results
+├── SR_model_metadata.json                      # Model settings and point estimates
+├── SR_reference_verification.csv               # Reference DOI and title verification
 ├── FIGURE.tif                                  # Research model diagram (Figure 1)
 ├── README.md
 └── .gitignore
 ```
 
-> **Note**: Documents in `*.docx`, `*.xlsx`, `*.pdf`, `*.pptx` and similar formats are excluded via `.gitignore`. Only open formats (CSV, TXT, PNG, PY) are tracked in this repository.
+> **Note**: Documents in `*.docx`, `*.xlsx`, `*.pdf`, `*.pptx` and similar formats are excluded via `.gitignore`. TXT files are also excluded. Data and analysis outputs are distributed as CSV, JSON, or other open formats.
 
 ---
 
@@ -70,7 +74,7 @@ graph TB
     E --> G[Scale Item Design]
     F --> G
     G --> H[Focus Group Interviews]
-    H --> I[Survey Research n=720]
+    H --> I[Survey Research n=671]
     I --> J[PLS-SEM Model Testing]
     J --> K[Research Conclusions]
 ```
@@ -81,7 +85,7 @@ graph TB
 |---|---|
 | 1. Multi-platform collection (Bilibili / Weibo / Zhihu / Xiaohongshu / Douban) | `text-mining-data/*.csv` (28,888 raw comments) |
 | 2. Cross-platform deduplication + relevance screening | 22,204 valid comments retained (retention rate 77.47%) |
-| 3. jieba segmentation + LDA topic modeling | **10 topics** identified (k = 10, C_v = 0.5478, NPMI = −0.247) |
+| 3. jieba segmentation + LDA topic modeling | **10 topics** identified (k = 10, C_v = 0.5478, mean NPMI = −0.122, range −0.346 to 0.057) |
 | 4. Construct extraction | **11 antecedent constructs** from 3 relevant topics + 3 theory-derived outcome constructs |
 
 ### Stage 2 — Quantitative Modeling
@@ -107,15 +111,15 @@ graph TB
 
 | Path | β | t | p |
 |---|---:|---:|---:|
-| Digital Self-Extension Credibility → AAI | **0.564** | 19.714 | <0.001 |
-| Perceived Cognitive Benefit → AAI | **0.211** | 6.976 | <0.001 |
-| Risk & Control Concern → AAI (direct) | **0.130** | 3.081 | 0.002 |
-| Social Identity Risk → AAI | **−0.113** | 2.985 | 0.003 |
-| Social Pain Drive → AAI | **0.105** | 3.121 | 0.002 |
-| Tech Self-Efficacy → DSC | **0.500** | 15.687 | <0.001 |
-| Tech Self-Efficacy → PCB | **0.320** | 9.186 | <0.001 |
-| Human Touch Perception → DSC | **0.400** | 12.453 | <0.001 |
-| Risk & Control Concern → SIR | **0.635** | 25.114 | <0.001 |
+| Digital Self-Extension Credibility → AAI | **0.564** | 20.184 | <0.001 |
+| Perceived Cognitive Benefit → AAI | **0.211** | 7.391 | <0.001 |
+| Risk & Control Concern → AAI (direct) | **0.130** | 3.107 | 0.002 |
+| Social Identity Risk → AAI | **−0.113** | 3.085 | 0.002 |
+| Social Pain Drive → AAI | **0.105** | 3.072 | 0.002 |
+| Tech Self-Efficacy → DSC | **0.356** | 8.966 | <0.001 |
+| Tech Self-Efficacy → PCB | **0.319** | 9.498 | <0.001 |
+| Human Touch Perception → DSC | **0.357** | 8.649 | <0.001 |
+| Risk & Control Concern → SIR | **0.634** | 25.608 | <0.001 |
 
 ---
 
@@ -128,7 +132,7 @@ graph TB
 - **AVE**: Most constructs ≥ 0.50; RCC and SPD slightly below 0.50 due to repeated indicators approach for second-order reflective constructs
 - **HTMT**: All theoretically independent construct pairs < 0.85; threshold exceeded only for structurally expected high correlations between second-order and first-order sub-constructs
 - **VIF**: 1.172–2.995, no multicollinearity issues
-- **CMB**: Harman's single-factor test (23.81% < 50%) and Full Collinearity VIF (all < 3.3) confirm CMB is not a serious threat
+- **CMB**: Harman's single-factor test (24.94% < 50%) and Full Collinearity VIF (all < 3.3) indicate that CMB is not a serious threat
 
 ### Explanatory and Predictive Power
 
@@ -143,9 +147,10 @@ graph TB
 
 1. **DSC + PCB are the dual engines of anticipated adoption**: Digital Self-Extension Credibility (β = 0.564) dominates as the strongest proximal driver, followed by Perceived Cognitive Benefit (β = 0.211).
 2. **Risk concerns show a dual effect**: RCC inhibits adoption indirectly through Social Identity Risk (indirect β = −0.071, p = 0.003) but directly facilitates adoption (direct β = 0.130, p = 0.002), with a positive net total effect.
-3. **Tech Self-Efficacy is the strongest distal antecedent**: Indirect effect through dual mediation paths (DSC + PCB) is significant.
+3. **Tech Self-Efficacy has direct and indirect effects**: The total indirect effect through DSC and PCB is significant. In a sensitivity model including the direct TSE → AAI path, the direct effect remains significant (β = 0.186, 95% CI [0.105, 0.268]).
 4. **AAI as formative construct**: Usage intention, delegation extent, and willingness to pay captured as formative indicators via PCA, reflecting the multi-level nature of AI agent adoption.
-5. **Cross-channel robustness confirmed**: MGA-PLS showed all core structural path differences between snowball and panel channels were non-significant (p > 0.05).
+5. **Outcome sensitivity**: DSC and PCB remain significant when UI, DE, and WTP are tested separately. RCC and SIR paths show outcome-specific patterns.
+6. **Cross-channel robustness confirmed**: MGA-PLS showed all core structural path differences between snowball and panel channels were non-significant (p > 0.05).
 
 ---
 
@@ -157,14 +162,19 @@ graph TB
 pip install jieba gensim pandas numpy matplotlib scikit-learn
 ```
 
-### Quantitative Modeling (SmartPLS 3)
+### Quantitative Modeling (Python reproduction)
 
-- Load `survey_671_clean.txt` and configure 14 latent variables (12 first-order + 2 second-order reflective) with structural paths
-- AAI modeled as formative construct: PCA first principal component scores of UI/DE/WTP as 3 single indicators
-- Inner estimation: path weighting scheme; second-order reflective constructs via repeated-indicators approach
-- Bootstrap: 5,000 resamples with BCa confidence intervals
-- **PLSpredict** (k-fold CV) as primary predictive power assessment (Shmueli et al., 2019)
-- MGA-PLS: multi-group analysis for cross-channel equivalence testing (p > 0.05 threshold)
+- The script reads `survey_671_clean.csv` and `PLS_outer_weights.csv` from the repository root.
+- Latent variables are reconstructed from authoritative SmartPLS outer weights; structural paths are estimated with OLS on latent scores.
+- Main model and outcome-variable sensitivity analyses use 5,000 bootstrap resamples, seed 20261210, and percentile 95% confidence intervals.
+- The TSE direct-path sensitivity model is reported separately in `SR_TSE_direct_sensitivity.csv`.
+- Run `python reproduce_sr_models.py` after installing `numpy`, `pandas`, and `scipy`.
+
+### SmartPLS 3 model configuration
+
+- Configure 11 antecedent measurement constructs and 3 outcome variables. SPD and RCC are modeled as second-order reflective constructs using the repeated-indicators approach.
+- AAI is a formative construct: PCA first principal component scores of UI/DE/WTP serve as three single indicators.
+- Inner estimation uses path weighting; the Python analysis independently reproduces point estimates and bootstrap inference.
 
 ---
 
@@ -184,6 +194,7 @@ pip install jieba gensim pandas numpy matplotlib scikit-learn
 
 ## Changelog
 
+- **2026-12-10**: Revised for *Scientific Reports*. Converted survey and filtered-comment data to CSV, removed all TXT files, added the Python reproduction script and bootstrap/sensitivity outputs, and updated model results to the final SR values.
 - **2026-10-03**: R1 final revision: n = 671 (final cleaned sample), all path coefficients and R² updated from SmartPLS 3 exports, Figure 1 replaced with research model diagram, MGA threshold unified to p > 0.05, PLSpredict as sole predictive assessment, procedural R scripts removed from repository
 - **2026-10-02**: R1 revision: data flow unified (28,888 raw → 28,663 deduplicated → 22,204 screened, retention 77.47%), AAI operationalized as formative via PCA single-indicator method, added MGA-PLS cross-channel validation, paper under revision for *Information Technology & People*
 - **2026-06-07**: Re-initialized repository with `github/` folder as root; removed legacy analysis scripts; added LDA NPMI coherence results
@@ -205,4 +216,4 @@ Contributions via Issues or Pull Requests are welcome.
 
 **Maintainer**: AicbLab  
 **Repository**: <https://github.com/AicbLab/social-agent-elys>  
-**Last Updated**: 2026-10-03 (R1 final revision, n = 671)
+**Last Updated**: 2026-12-10 (Scientific Reports revision, CSV-only data distribution)
