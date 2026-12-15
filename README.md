@@ -2,7 +2,7 @@
 
 > Multi-platform opinion mining × PLS-SEM structural equation modeling — a complete pipeline from "what users say" to "why users adopt."
 >
-> **Status**: Under revision (R1) for *Scientific Reports*
+> **Status**: Under revision (R1)
 
 [![GitHub](https://img.shields.io/badge/GitHub-AicbLab%2Fsocial--agent--elys-181717?logo=github)](https://github.com/AicbLab/social-agent-elys)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -14,12 +14,12 @@
 
 This project investigates public perception and anticipated adoption of **AI Social Agents (digital avatars / social proxies)** through a two-stage empirical study:
 
-1. **Qualitative + Text Mining Stage**: Collected **28,888 raw comments** from five Chinese social media platforms (Bilibili, Weibo, Zhihu, Xiaohongshu, Douban). After cross-platform deduplication and relevance screening, 22,204 comments were preserved (retention rate 77.47%). Applied LDA topic modeling (k = 10, C_v = 0.5478) to extract **antecedent constructs and thematic structures** of user concerns.
+1. **Qualitative + Text Mining Stage**: Collected **28,888 raw comments** from five Chinese social media platforms (Bilibili, Weibo, Zhihu, Xiaohongshu, Douban). After cross-platform deduplication and relevance screening, 22,204 comments were preserved (retention rate 77.47%). A random sample of 10,000 comments was drawn, from which 6,756 documents remained after cleaning (length > 10 characters) and 3,921 valid documents remained after jieba segmentation with stopword removal (word count > 3); these entered LDA topic modeling (k = 10, C_v = 0.5478) to extract **antecedent constructs and thematic structures** of user concerns.
 2. **Quantitative Modeling Stage**: Designed 5-point Likert scales based on identified antecedents, conducted focus group interviews (4 groups, 29 participants) and survey research, obtaining a final sample of **n = 671**. Used **PLS-SEM** (SmartPLS 3) to test the full path: Push + Enabler + Value + Concern → Anticipated Adoption Intensity.
 
 ### Key Results at a Glance
 
-- **13 constructs passed reliability and validity checks** (Cronbach's α 0.848–0.925, CR 0.890–0.939)
+- **13 constructs passed reliability and validity checks** (Cronbach's α 0.849–0.939, CR 0.892–0.945)
 - **HTMT discriminant validity confirmed** (all theoretically independent construct pairs < 0.85)
 - **Anticipated Adoption Intensity R² = 0.533** (model explains ~53% of variance)
 - Key paths: `Digital Self-Extension Credibility (β = 0.564)` + `Perceived Cognitive Benefit (β = 0.211)` → **Anticipated Adoption Intensity**
@@ -46,11 +46,11 @@ social-agent-elys/
 │
 ├── survey_671_clean.csv                        # Cleaned survey data (n = 671, 77 variables)
 ├── PLS_outer_weights.csv                       # Authoritative SmartPLS outer weights
-├── reproduce_sr_models.py                      # PLS-SEM reconstruction and bootstrap analysis
-├── SR_sensitivity_results.csv                  # Main model and UI/DE/WTP sensitivity results
-├── SR_TSE_direct_sensitivity.csv               # TSE direct-path sensitivity results
-├── SR_model_metadata.json                      # Model settings and point estimates
-├── SR_reference_verification.csv               # Reference DOI and title verification
+├── reproduce_models.py                         # PLS-SEM reconstruction and bootstrap analysis
+├── sensitivity_results.csv                     # Main model and UI/DE/WTP sensitivity results
+├── TSE_direct_sensitivity.csv                  # TSE direct-path sensitivity results
+├── model_metadata.json                         # Model settings and point estimates
+├── reference_verification.csv                  # Reference DOI and title verification
 ├── FIGURE.tif                                  # Research model diagram (Figure 1)
 ├── README.md
 └── .gitignore
@@ -85,8 +85,9 @@ graph TB
 |---|---|
 | 1. Multi-platform collection (Bilibili / Weibo / Zhihu / Xiaohongshu / Douban) | `text-mining-data/*.csv` (28,888 raw comments) |
 | 2. Cross-platform deduplication + relevance screening | 22,204 valid comments retained (retention rate 77.47%) |
-| 3. jieba segmentation + LDA topic modeling | **10 topics** identified (k = 10, C_v = 0.5478, mean NPMI = −0.122, range −0.346 to 0.057) |
-| 4. Construct extraction | **11 antecedent constructs** from 3 relevant topics + 3 theory-derived outcome constructs |
+| 3. Random sampling (n = 10,000) + document cleaning | 6,756 documents retained (length > 10 characters); 3,921 valid documents retained after jieba segmentation and stopword removal (word count > 3) |
+| 4. jieba segmentation + LDA topic modeling | **10 topics** identified (k = 10, C_v = 0.5478, mean NPMI = −0.122, range −0.346 to 0.057) |
+| 5. Construct extraction | **11 antecedent constructs** from 3 relevant topics + 3 theory-derived outcome constructs |
 
 ### Stage 2 — Quantitative Modeling
 
@@ -127,12 +128,12 @@ graph TB
 
 ### Reliability and Validity (n = 671)
 
-- **Cronbach's α**: 0.848–0.925 (all ≥ 0.70)
-- **Composite Reliability (CR)**: 0.890–0.939 (all ≥ 0.70)
-- **AVE**: Most constructs ≥ 0.50; RCC and SPD slightly below 0.50 due to repeated indicators approach for second-order reflective constructs
+- **Cronbach's α**: 0.849–0.939 (all ≥ 0.70)
+- **Composite Reliability (CR)**: 0.892–0.945 (all ≥ 0.70)
+- **AVE**: All constructs ≥ 0.50 except RCC (0.464), which is below 0.50 due to the repeated indicators approach for second-order reflective constructs
 - **HTMT**: All theoretically independent construct pairs < 0.85; threshold exceeded only for structurally expected high correlations between second-order and first-order sub-constructs
-- **VIF**: 1.172–2.995, no multicollinearity issues
-- **CMB**: Harman's single-factor test (24.94% < 50%) and Full Collinearity VIF (all < 3.3) indicate that CMB is not a serious threat
+- **VIF**: Indicator VIF 1.522–2.995; inner VIF 1.014–2.020, no multicollinearity issues
+- **CMB**: Harman's single-factor test (24.94% < 50%) and Full Collinearity Assessment (inner VIF 1.014–2.020, all < 3.3) indicate that CMB is not a serious threat
 
 ### Explanatory and Predictive Power
 
@@ -167,8 +168,8 @@ pip install jieba gensim pandas numpy matplotlib scikit-learn
 - The script reads `survey_671_clean.csv` and `PLS_outer_weights.csv` from the repository root.
 - Latent variables are reconstructed from authoritative SmartPLS outer weights; structural paths are estimated with OLS on latent scores.
 - Main model and outcome-variable sensitivity analyses use 5,000 bootstrap resamples, seed 20261210, and percentile 95% confidence intervals.
-- The TSE direct-path sensitivity model is reported separately in `SR_TSE_direct_sensitivity.csv`.
-- Run `python reproduce_sr_models.py` after installing `numpy`, `pandas`, and `scipy`.
+- The TSE direct-path sensitivity model is reported separately in `TSE_direct_sensitivity.csv`.
+- Run `python reproduce_models.py` after installing `numpy`, `pandas`, and `scipy`.
 
 ### SmartPLS 3 model configuration
 
@@ -194,9 +195,10 @@ pip install jieba gensim pandas numpy matplotlib scikit-learn
 
 ## Changelog
 
-- **2026-12-10**: Revised for *Scientific Reports*. Converted survey and filtered-comment data to CSV, removed all TXT files, added the Python reproduction script and bootstrap/sensitivity outputs, and updated model results to the final SR values.
+- **2026-12-15**: Valid-document criteria added to the text-mining data flow (22,204 screened → 10,000 random sample → 6,756 cleaned → 3,921 valid documents); README reliability/VIF values synced with the revised manuscript
+- **2026-12-10**: Converted survey and filtered-comment data to CSV, removed all TXT files, added the Python reproduction script and bootstrap/sensitivity outputs, and updated model results to the final revised values.
 - **2026-10-03**: R1 final revision: n = 671 (final cleaned sample), all path coefficients and R² updated from SmartPLS 3 exports, Figure 1 replaced with research model diagram, MGA threshold unified to p > 0.05, PLSpredict as sole predictive assessment, procedural R scripts removed from repository
-- **2026-10-02**: R1 revision: data flow unified (28,888 raw → 28,663 deduplicated → 22,204 screened, retention 77.47%), AAI operationalized as formative via PCA single-indicator method, added MGA-PLS cross-channel validation, paper under revision for *Information Technology & People*
+- **2026-10-02**: R1 revision: data flow unified (28,888 raw → 28,663 deduplicated → 22,204 screened, retention 77.47%), AAI operationalized as formative via PCA single-indicator method, added MGA-PLS cross-channel validation
 - **2026-06-07**: Re-initialized repository with `github/` folder as root; removed legacy analysis scripts; added LDA NPMI coherence results
 - **2026-05-15**: Completed PLS-SEM model estimation (n = 797); added path diagrams; updated `.gitignore`
 - **2026-04-21**: Migrated to `social-agent-elys` repository; restructured project layout
@@ -216,4 +218,4 @@ Contributions via Issues or Pull Requests are welcome.
 
 **Maintainer**: AicbLab  
 **Repository**: <https://github.com/AicbLab/social-agent-elys>  
-**Last Updated**: 2026-12-10 (Scientific Reports revision, CSV-only data distribution)
+**Last Updated**: 2026-12-15 (CSV-only data distribution)

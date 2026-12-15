@@ -10,7 +10,7 @@ from scipy import stats
 from sklearn.decomposition import PCA
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("SR_ROOT", SCRIPT_DIR))
+ROOT = Path(os.environ.get("R0_ROOT", SCRIPT_DIR))
 for candidate in [ROOT, ROOT.parent, ROOT.parents[1]]:
     if (candidate / "survey_671_clean.csv").exists():
         ROOT = candidate
@@ -18,13 +18,13 @@ for candidate in [ROOT, ROOT.parent, ROOT.parents[1]]:
     if (candidate / "github" / "survey_671_clean.csv").exists():
         ROOT = candidate / "github"
         break
-DATA = Path(os.environ.get("SR_DATA", ROOT / "survey_671_clean.csv"))
-WEIGHTS_CSV = Path(os.environ.get("SR_WEIGHTS", ROOT / "PLS_outer_weights.csv"))
-DATA_SEP = os.environ.get("SR_DATA_SEP", ",")
-EXPECTED_N = int(os.environ.get("SR_EXPECTED_N", "671"))
-OUT = Path(os.environ.get("SR_OUT", SCRIPT_DIR))
+DATA = Path(os.environ.get("R0_DATA", ROOT / "survey_671_clean.csv"))
+WEIGHTS_CSV = Path(os.environ.get("R0_WEIGHTS", ROOT / "PLS_outer_weights.csv"))
+DATA_SEP = os.environ.get("R0_DATA_SEP", ",")
+EXPECTED_N = int(os.environ.get("R0_EXPECTED_N", "671"))
+OUT = Path(os.environ.get("R0_OUT", SCRIPT_DIR))
 SEED = 20261210
-N_BOOT = int(os.environ.get("SR_N_BOOT", "5000"))
+N_BOOT = int(os.environ.get("R0_N_BOOT", "5000"))
 
 FIRST_ORDER = {
     "SA": [f"SA{i}" for i in range(1, 6)],
@@ -228,11 +228,11 @@ def main():
         result = summarize(fit_model(scores, outcome), bootstrap(frame, outcome))
         result.insert(0, "outcome", outcome)
         all_results.append(result)
-    pd.concat(all_results, ignore_index=True).to_csv(OUT / "SR_sensitivity_results.csv", index=False, encoding="utf-8-sig")
+    pd.concat(all_results, ignore_index=True).to_csv(OUT / "sensitivity_results.csv", index=False, encoding="utf-8-sig")
     direct_point = fit_model(scores, include_tse_direct=True)
     direct_result = summarize(direct_point, bootstrap(frame, include_tse_direct=True))
     direct_result.insert(0, "outcome", "AAI_TSE_direct")
-    direct_result.to_csv(OUT / "SR_TSE_direct_sensitivity.csv", index=False, encoding="utf-8-sig")
+    direct_result.to_csv(OUT / "TSE_direct_sensitivity.csv", index=False, encoding="utf-8-sig")
     metadata = {
         "n": len(frame), "bootstrap": N_BOOT, "seed": SEED,
         "method": "PLS Mode A composites; normalized higher-order component scores; OLS path estimation on latent scores; percentile bootstrap CI",
@@ -242,7 +242,7 @@ def main():
         "corrected_TSE_columns": FIRST_ORDER["TSE"],
         "notes": "Column labels corrected according to the latest questionnaire. Response values were not changed.",
     }
-    (OUT / "SR_model_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "model_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     print(main_result.to_string(index=False))
     print("\nPCA validation:", validation)
     print("\nTSE direct sensitivity:")
